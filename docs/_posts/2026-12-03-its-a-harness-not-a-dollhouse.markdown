@@ -25,7 +25,7 @@ But distributing work also distributes context.
 
 Every handoff requires someone to understand what has happened so far, why certain decisions were made, what constraints apply, and what the intended outcome actually is. Some of that information gets documented. Some gets lost. Some has to be reconstructed through conversations.
 
-In my previous article, I argued that distributing work also means distributing context, and that a surprising amount of organizational capacity goes towards reconstructing that context.
+In [my previous article]({% post_url 2026-11-29-increased-capacity-amplifies-direction %}), I argued that distributing work also means distributing context, and that a surprising amount of organizational capacity goes towards reconstructing that context.
 
 What's interesting is that we're now recreating the same problem in the very systems that could help us reduce it.
 
