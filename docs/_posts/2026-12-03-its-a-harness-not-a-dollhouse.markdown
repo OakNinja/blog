@@ -33,11 +33,11 @@ A Product Manager needs to communicate requirements to a Designer. The Designer 
 
 As organizations grow, this becomes a significant part of the work itself.
 
-We've discussed this before. We distribute responsibility, but we also distribute understanding. A surprising amount of organizational capacity goes towards maintaining that understanding.
+In my previous article, I argued that distributing work also means distributing context, and that a surprising amount of organizational capacity goes towards reconstructing that context.
 
-Now consider what happens when we introduce AI.
+What's interesting is that we're now recreating the same problem in the very systems that could help us reduce it.
 
-An LLM can reason across product requirements, design decisions, technical architecture and implementation details. It can inspect an existing codebase, understand the design system, make changes and run tests.
+An AI system built around an LLM can work across product requirements, design decisions, technical architecture and implementation details. Given the right tools and context, it can inspect an existing codebase, explore the design system, make changes and run tests.
 
 It doesn't necessarily need to hand over its understanding to another role before continuing.
 
@@ -56,7 +56,7 @@ flowchart TD
     E --> F{"Meets requirements?"}
 
     F -->|"Yes"| G["Feature delivered"]
-    F -->|"No: implementation issues"| D
+    F -->|"Implementation issues"| D
     F -->|"Design needs revision"| C
     F -->|"Requirements unclear"| B
 
@@ -88,7 +88,7 @@ Human organizations are shaped by human limitations. We have limited attention, 
 
 An AI system doesn't have to be organized around those same constraints.
 
-It doesn't need a meeting to explain something it already has access to. It doesn't need to hand over a document to another agent simply because that agent has a different job title. And it doesn't need to simulate an entire corporate hierarchy to write and test a piece of software.
+It doesn't need a meeting to explain something it already has access to. It doesn't need to hand over a document to another agent simply because that agent has a different job title. And it doesn't need to reproduce an entire corporate hierarchy just because that's how we've traditionally organized the work.
 
 We should be careful not to confuse the ability to simulate a human role with the need to create that role.
 
@@ -111,6 +111,8 @@ For our favourite-projects feature, that might mean capturing:
 This gives the system something much more useful than a job title. It gives it an understanding of what we're trying to achieve and the boundaries within which it should operate.
 
 The harness then provides access to the application, its documentation, source code, design system, development tools and test environment.
+
+This doesn't mean giving an agent every piece of information at once. It means making relevant context available when needed, without having to reconstruct and transfer it between artificial roles.
 
 The agent can move between product thinking, design and engineering without having to explain its findings to another agent.
 
@@ -203,9 +205,11 @@ None of this means multiple agents are inherently a bad idea.
 
 There are situations where separation is genuinely useful.
 
-Independent verification is a good example. An agent that reviews code without being influenced by the reasoning that produced it might identify problems the original agent overlooks.
+Independent verification is a good example. A separate reviewer, working from the original intent and acceptance criteria rather than simply inheriting the reasoning that produced the implementation, can identify problems the original agent overlooks.
 
 Parallel research can reduce elapsed time. Specialized models can have different capabilities. Security boundaries may require different permissions. Some tasks are simply easier to manage when broken into independent pieces.
+
+The same applies to specialization. Having an agent perform UX work or review code can be useful. The problem isn't assigning roles or defining expertise. It's turning those roles into mandatory architectural boundaries, with separate context, handoffs and communication protocols, without a reason.
 
 But these are architectural decisions.
 
