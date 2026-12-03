@@ -22,6 +22,10 @@ layout: default
     {{ content }}
   </div>
 
+  {%- if page.mermaid -%}
+  <script type="module" src="{{ '/assets/js/mermaid.js' | relative_url }}"></script>
+  {%- endif -%}
+
   {%- if site.disqus.shortname -%}
     {%- include disqus_comments.html -%}
   {%- endif -%}

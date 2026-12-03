@@ -210,6 +210,21 @@ a:focus-visible {
   margin-bottom: 0;
 }
 
+.post-content .mermaid {
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  margin: 1.8em 0;
+  overflow-x: auto;
+  padding: 1.25rem;
+  text-align: center;
+}
+
+.post-content .mermaid svg {
+  height: auto;
+  max-width: 100%;
+}
+
 .site-footer {
   border-top: 1px solid var(--line);
   color: var(--muted);
