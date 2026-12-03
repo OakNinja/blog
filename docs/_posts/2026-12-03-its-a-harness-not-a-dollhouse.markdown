@@ -7,45 +7,31 @@ categories: blog
 mermaid: true
 ---
 
-Imagine asking an AI system to add a feature to an existing application. Something fairly ordinary, like allowing users to save their favourite projects and access them from their dashboard.
+We've spent decades figuring out how to organize people to get complex work done. We have product managers, designers, developers, testers, architects, project managers and all the processes needed to coordinate them.
 
-There are several things to figure out before the feature can be implemented. What should the experience look like? How does the existing application work? Where should the data live? What happens when a user removes a favourite? How do we know the implementation is correct?
+Now we're building AI systems, and what do we do?
 
-Traditionally, we'd distribute this work across several roles. A Product Manager defines the requirements. A UX Designer designs the experience. A Developer implements it. A QA Engineer tests the result.
+We give them the same job titles.
 
-And when we started building agentic systems, we brought those roles with us.
-
-We created Product Manager agents, UX Designer agents, Developer agents and QA Engineer agents. We gave them instructions, responsibilities and sometimes even personalities. Then we let them communicate, discuss their work, challenge each other and reach consensus.
-
-It sounds familiar because it is.
-
-We've essentially built miniature organizations and put them inside our AI systems.
+We create a Product Manager Agent, a UX Designer Agent, a Developer Agent and a QA Engineer Agent. We build miniature organizations, complete with handoffs, meetings (or at least messages), and workflows that look remarkably familiar.
 
 But why?
 
 ## We finally have a way to reduce handoffs. So we brought them back.
 
-There are good reasons why organizations distribute work across specialized roles. People have limited attention, different skills and finite capacity. We can't all know everything, and we can't all do everything.
+Human organizations distribute work for good reasons. People have limited attention, different skills, and different areas of expertise. Specialization allows us to handle more complexity than any individual could manage alone.
 
-But distributing work also means distributing context.
+But distributing work also distributes context.
 
-A Product Manager needs to communicate requirements to a Designer. The Designer needs to explain the intended experience to a Developer. The Developer needs to explain implementation details to QA. Every handoff requires someone to reconstruct enough of the context to continue the work.
-
-As organizations grow, this becomes a significant part of the work itself.
+Every handoff requires someone to understand what has happened so far, why certain decisions were made, what constraints apply, and what the intended outcome actually is. Some of that information gets documented. Some gets lost. Some has to be reconstructed through conversations.
 
 In my previous article, I argued that distributing work also means distributing context, and that a surprising amount of organizational capacity goes towards reconstructing that context.
 
 What's interesting is that we're now recreating the same problem in the very systems that could help us reduce it.
 
-An AI system built around an LLM can work across product requirements, design decisions, technical architecture and implementation details. Given the right tools and context, it can inspect an existing codebase, explore the design system, make changes and run tests.
+Consider a fairly ordinary feature request: let users save favourite projects and access them from their dashboard.
 
-It doesn't necessarily need to hand over its understanding to another role before continuing.
-
-Yet our instinct is to recreate the same organizational structure, complete with the same handoffs.
-
-**The hidden cost of distributing work: every handoff also distributes context.**
-
-The following diagram illustrates a traditional role-based workflow. Requirements, design specifications and implementation details move between specialized agents. At every handoff, the receiving agent has to reconstruct and interpret context, while feedback and clarification create additional loops.
+A traditional workflow might look something like this:
 
 ```mermaid
 flowchart TD
@@ -54,80 +40,76 @@ flowchart TD
     C -->|"Design specification"| D["Developer Agent"]
     D -->|"Implementation"| E["QA Engineer Agent"]
     E --> F{"Meets requirements?"}
-
     F -->|"Yes"| G["Feature delivered"]
     F -->|"Implementation issues"| D
     F -->|"Design needs revision"| C
     F -->|"Requirements unclear"| B
-
     B -.-> B1["Reconstruct context"]
     C -.-> C1["Reconstruct context"]
     D -.-> D1["Reconstruct context"]
     E -.-> E1["Reconstruct context"]
-
     style A fill:#dbeafe,stroke:#2563eb,color:#111827
     style G fill:#dcfce7,stroke:#16a34a,color:#111827
     style F fill:#fef3c7,stroke:#d97706,color:#111827
 ```
 
+*The hidden cost of distributing work: every handoff also distributes context.*
+
+Each agent receives an assignment and has to understand enough of the previous work to continue. Requirements become design specifications, design specifications become implementation tasks, and implementation becomes something to test.
+
+Every transition creates an opportunity for context to be lost, assumptions to be misunderstood, or decisions to be repeated.
+
+This is not necessarily a bad workflow when working with people. It reflects the way we organize human capabilities.
+
+But an AI system built around an LLM can work across product requirements, design decisions, technical architecture and implementation details. Given the right tools and context, it can inspect an existing codebase, explore the design system, make changes and run tests.
+
+It doesn't necessarily need to hand over its understanding to another artificial department.
+
 ## The anthropomorphic trap
 
-I understand the appeal.
+I think we're falling into a fairly understandable trap: we keep designing AI systems around the way we organize ourselves.
 
-We've spent our entire working lives inside organizations. We understand teams, roles, responsibilities and collaboration. When we encounter something new, we naturally reach for familiar concepts to make sense of it.
+We give agents names, personalities, job titles and responsibilities. We create organizational charts and communication protocols. We make them behave like colleagues because that's the mental model we already have.
 
-So we give agents job titles, personalities, responsibilities and sometimes even names.
+There's nothing inherently wrong with that. Role-based agents can be useful. Specialization can improve results, and separating responsibilities can provide valuable boundaries.
 
-We ask them to discuss things with each other, challenge assumptions, review proposals and reach consensus.
+But we should be careful not to confuse a useful mental model with a good technical architecture.
 
-It feels intuitive because it resembles how humans work.
+Human roles exist partly because humans have limitations. We cannot all hold the same amount of context, maintain the same level of expertise, or work on everything simultaneously.
 
-But resemblance isn't necessarily a good design principle.
+Those constraints don't automatically apply to an AI system in the same way.
 
-Human organizations are shaped by human limitations. We have limited attention, different levels of expertise, competing priorities and the need to coordinate our activities.
-
-An AI system doesn't have to be organized around those same constraints.
-
-It doesn't need a meeting to explain something it already has access to. It doesn't need to hand over a document to another agent simply because that agent has a different job title. And it doesn't need to reproduce an entire corporate hierarchy just because that's how we've traditionally organized the work.
-
-We should be careful not to confuse the ability to simulate a human role with the need to create that role.
+We should take advantage of what these systems can do, rather than automatically reproducing the organizational structures we've spent decades building around human limitations.
 
 ## It's a harness, not a dollhouse
 
-A harness should provide a model with everything it needs to perform a task.
+Instead of defining a collection of artificial job titles, start by defining what needs to happen.
 
-Context. Tools. Memory. Permissions. Constraints. Feedback. The ability to inspect its own work and recover from errors.
+What is the goal? Who is the user? What problem are we solving? What constraints apply? What assumptions are we making? How will we know when we're done?
 
-The starting point should be the intent behind the work, not a collection of job descriptions.
+For our favourite projects feature, that might mean capturing the following:
 
-For our favourite-projects feature, that might mean capturing:
-
-- **Goal:** Allow users to save projects they want to access frequently.
-- **User need:** Quickly return to relevant projects without searching or navigating through the entire project list.
+- **Goal:** Allow users to save projects they frequently access.
+- **User need:** Quickly find important projects without searching or navigating through the entire project list.
 - **Constraints:** Follow the existing application architecture and design system.
-- **Assumptions:** Favourites are personal to each user and don't change project permissions.
-- **Acceptance criteria:** Users can add, remove and access favourite projects, and the state persists across sessions.
+- **Assumptions:** Favourites are personal to each user and can be changed at any time.
+- **Acceptance criteria:** Users can add and remove favourites, and their favourite projects are accessible from the dashboard.
 
-This gives the system something much more useful than a job title. It gives it an understanding of what we're trying to achieve and the boundaries within which it should operate.
+Then give the system access to the relevant context and tools.
 
-The harness then provides access to the application, its documentation, source code, design system, development tools and test environment.
+That might include documentation, source code, the design system, application data, development tools and a test environment.
 
-This doesn't mean giving an agent every piece of information at once. It means making relevant context available when needed, without having to reconstruct and transfer it between artificial roles.
+The important part is that relevant context is available when needed. This doesn't mean dumping the entire organization, codebase and documentation into one enormous prompt. It means making it possible to retrieve and inspect the information required to do the work.
 
-The agent can move between product thinking, design and engineering without having to explain its findings to another agent.
+A harness provides the environment around the model: context, tools, memory, permissions, constraints, feedback, and the ability to inspect its work and recover when something goes wrong.
 
-**An intent-driven harness: preserve context while allowing execution across disciplines.**
-
-The diagram below shows an alternative. Intent is captured once and remains available throughout execution. The harness provides shared access to the relevant context and tools, allowing an agent to work across disciplines. Independent verification checks the result against the original intent and acceptance criteria, with a feedback loop when something needs improvement.
+The system can then explore the existing application, work out how the feature should fit in, make the necessary changes and test the result.
 
 ```mermaid
 flowchart TD
     A["Feature request"] --> B["Capture intent"]
-
     B --> C["Goals, user needs, constraints, assumptions and acceptance criteria"]
-
     C --> D["Harness"]
-
     subgraph H["Shared context and tools"]
         E["Documentation"]
         F["Source code"]
@@ -135,7 +117,6 @@ flowchart TD
         I["Application data"]
         J["Development tools"]
         K["Test environment"]
-
         L["Agent: Explore, design, build and test"]
         E <--> L
         F <--> L
@@ -144,14 +125,11 @@ flowchart TD
         J <--> L
         K <--> L
     end
-
     D --> H
     H --> M["Independent verification"]
-
     M --> N{"Meets intent and acceptance criteria?"}
     N -->|"Yes"| O["Feature delivered"]
     N -->|"No"| L
-
     style A fill:#dbeafe,stroke:#2563eb,color:#111827
     style B fill:#fef3c7,stroke:#d97706,color:#111827
     style D fill:#ede9fe,stroke:#7c3aed,color:#111827
@@ -161,82 +139,54 @@ flowchart TD
     style N fill:#fef3c7,stroke:#d97706,color:#111827
 ```
 
+*An intent-driven harness: preserve context while allowing execution across disciplines.*
+
+Notice that this doesn't mean removing verification or letting the system decide for itself when the work is finished.
+
+Quite the opposite. The original intent and acceptance criteria become the basis for independent verification. The result is checked against what was actually requested, rather than simply trusting the reasoning that produced it.
+
 ## Intent is more useful than a chain of handoffs
 
-There's an important distinction here.
+The interesting shift here is from organizing work around roles to organizing it around intent and capabilities.
 
-In a traditional handoff model, each role receives an interpretation of the work produced by the previous role.
+A role-based system asks: Who should do this?
 
-The Product Manager creates requirements. The Designer interprets them. The Developer interprets the design. QA interprets the original requirements and the implementation.
+An intent-driven system asks: What needs to happen, what information is required, and what capabilities are needed to make it happen?
 
-Every interpretation introduces another opportunity for context to be lost.
+That changes how we think about architecture.
 
-An intent-driven approach starts from a different place. The goal, constraints, assumptions and acceptance criteria remain available throughout the process.
+Instead of building separate agents for every discipline, we can provide a system with the tools and context needed to work across them. We can still introduce boundaries, permissions and verification where they make sense.
 
-The system can make decisions while retaining access to the original intent. It can inspect the existing implementation, discover constraints and adapt its approach without having to negotiate every change through a chain of simulated colleagues.
-
-This doesn't mean everything should happen in one uninterrupted execution loop. Complex tasks still benefit from decomposition. Some work can happen in parallel. Some decisions require explicit approval.
-
-But those are decisions about how to accomplish the task, not assumptions inherited from the way we organize human teams.
+The distinction matters. We're not trying to create one enormous agent that can do absolutely everything. We're trying to avoid unnecessary boundaries that force work and understanding to move between artificial roles without adding value.
 
 ## More agents don't necessarily mean more perspectives
 
-There's also a practical cost to recreating an organization.
+There is another assumption worth questioning: that adding more agents automatically gives us more independent thinking.
 
-Every agent introduces instructions, context, tool access and some definition of its responsibilities. When agents communicate, they exchange messages, summarize previous work and sometimes repeat information that another agent already has.
+It doesn't.
 
-Then we add review loops, approval steps, debates and consensus mechanisms.
+If several agents use the same underlying model, receive the same context and inherit the same assumptions, they may simply reproduce the same mistakes in different words.
 
-The token consumption can grow rapidly, while the actual work remains relatively small.
+Having one agent review another agent's work can be useful, but the value comes from the independence of the review, not from the fact that another agent was involved.
 
-Imagine four agents discussing how a feature should be implemented. One proposes an approach, another disagrees, a third suggests an alternative and the fourth summarizes the discussion. They revise their proposals and eventually reach consensus.
+A stronger approach is to have verification work from the original intent, constraints and acceptance criteria, rather than simply asking another agent whether the implementation looks reasonable.
 
-But was consensus actually necessary?
+There are, of course, good reasons to use multiple agents. Parallel research, specialized models, independent evaluation, security boundaries and tasks that genuinely benefit from decomposition can all justify it.
 
-Perhaps the original task was straightforward. Perhaps the agent could have inspected the codebase, evaluated the alternatives and implemented the simplest solution.
-
-We shouldn't mistake simulated collaboration for useful collaboration.
-
-And more agents don't necessarily mean more perspectives. Sometimes they just mean more copies of the same assumptions.
+The point isn't to avoid multiple agents. It's to make sure the architecture reflects the problem rather than our familiarity with human organizational structures.
 
 ## Separate work when there's a reason to separate it
 
-None of this means multiple agents are inherently a bad idea.
+Specialization is useful. Separation can be useful. Independent verification is useful.
 
-There are situations where separation is genuinely useful.
+But these are design decisions, not default requirements.
 
-Independent verification is a good example. A separate reviewer, working from the original intent and acceptance criteria rather than simply inheriting the reasoning that produced the implementation, can identify problems the original agent overlooks.
+If a task benefits from parallel execution, split it. If a security boundary requires isolation, enforce it. If an independent review improves confidence, introduce one.
 
-Parallel research can reduce elapsed time. Specialized models can have different capabilities. Security boundaries may require different permissions. Some tasks are simply easier to manage when broken into independent pieces.
+What we should avoid is turning every human job title into an artificial architectural boundary simply because that's how we're used to organizing teams.
 
-The same applies to specialization. Having an agent perform UX work or review code can be useful. The problem isn't assigning roles or defining expertise. It's turning those roles into mandatory architectural boundaries, with separate context, handoffs and communication protocols, without a reason.
-
-But these are architectural decisions.
-
-We should be asking:
-
-- Does this separation reduce risk?
-- Does it enable useful parallelism?
-- Does it provide genuinely independent verification?
-- Does it improve the quality of the result enough to justify its overhead?
-- Is the additional context transfer actually necessary?
-
-If we cannot answer those questions, perhaps we don't need another agent.
-
-Perhaps we just need a better harness.
-
-## Design for capabilities, not job titles
-
-We've spent decades designing organizations around the limitations of people. Specialization, delegation and coordination are necessary parts of making human teams work.
-
-AI gives us an opportunity to reconsider some of those structures.
-
-We can design systems around the capabilities required to accomplish a task rather than the roles traditionally responsible for it.
-
-That doesn't mean replacing every team with a single agent. It means having a reason for every boundary, every handoff and every additional layer of coordination.
-
-Increased capacity amplifies direction. If we take the organizational habits we've accumulated over decades and reproduce them in agentic systems, we'll amplify those habits too.
+We have an opportunity to rethink how work gets done, not just automate the organizational structures we already have.
 
 We don't need to build little digital offices just because we know how to organize human ones.
 
-It's a harness, not a dollhouse.
+Give systems the context and capabilities they need to get the work done, and avoid reintroducing coordination that exists only because we're used to it.
