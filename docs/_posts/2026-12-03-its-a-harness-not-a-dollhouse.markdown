@@ -81,7 +81,7 @@ Those constraints don't automatically apply to an AI system in the same way.
 
 We should take advantage of what these systems can do, rather than automatically reproducing the organizational structures we've spent decades building around human limitations.
 
-## It's a harness, not a dollhouse
+## Start with intent, not roles
 
 Instead of defining a collection of artificial job titles, start by defining what needs to happen.
 
